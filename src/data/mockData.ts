@@ -1,0 +1,370 @@
+import { addDays, format, startOfWeek, subDays } from 'date-fns';
+import {
+  AppNotification,
+  AppSettings,
+  Exam,
+  StudySession,
+  Subject,
+  UserProfile,
+  WeeklyAvailability,
+} from '../types';
+import { ASSETS } from '../constants/navigation';
+
+const today = new Date();
+const monday = startOfWeek(today, { weekStartsOn: 1 });
+const iso = (d: Date) => format(d, 'yyyy-MM-dd');
+const todayIso = iso(today);
+
+export const INITIAL_USER_PROFILE: UserProfile = {
+  id: 'demo-student-01',
+  fullName: 'Aarav Sharma',
+  email: 'aarav.sharma@studyflow.edu',
+  avatarUrl: ASSETS.avatar2,
+  university: 'National Institute of Technology',
+  major: 'B.Tech Computer Science',
+  memberSince: 'September 2025',
+  studyStreakDays: 12,
+};
+
+export const INITIAL_SETTINGS: AppSettings = {
+  theme: 'light',
+  emailNotifications: true,
+  studyReminders: true,
+  weeklyDigest: true,
+  dailyGoalHours: 4,
+};
+
+export const INITIAL_SUBJECTS: Subject[] = [
+  {
+    id: 'sub-math',
+    name: 'Mathematics',
+    difficulty: 'Difficult',
+    progress: 68,
+    targetHoursPerWeek: 7,
+    updatedAt: todayIso,
+  },
+  {
+    id: 'sub-dsa',
+    name: 'Data Structures',
+    difficulty: 'Difficult',
+    progress: 74,
+    targetHoursPerWeek: 6,
+    updatedAt: todayIso,
+  },
+  {
+    id: 'sub-dbms',
+    name: 'Database Systems',
+    difficulty: 'Medium',
+    progress: 82,
+    targetHoursPerWeek: 5,
+    updatedAt: todayIso,
+  },
+  {
+    id: 'sub-os',
+    name: 'Operating Systems',
+    difficulty: 'Medium',
+    progress: 55,
+    targetHoursPerWeek: 4,
+    updatedAt: todayIso,
+  },
+  {
+    id: 'sub-eng',
+    name: 'Technical Writing',
+    difficulty: 'Easy',
+    progress: 92,
+    targetHoursPerWeek: 2,
+    updatedAt: todayIso,
+  },
+];
+
+export const INITIAL_EXAMS: Exam[] = [
+  {
+    id: 'exam-1',
+    subjectId: 'sub-math',
+    subjectName: 'Mathematics',
+    title: 'Linear Algebra & Eigenvalues Quiz',
+    examDate: iso(addDays(today, 3)),
+    syllabusTopics: 'Vector spaces, diagonalization, singular value decomposition',
+    createdAt: iso(subDays(today, 14)),
+  },
+  {
+    id: 'exam-2',
+    subjectId: 'sub-dsa',
+    subjectName: 'Data Structures',
+    title: 'Midterm Examination — Trees & Graphs',
+    examDate: iso(addDays(today, 8)),
+    syllabusTopics: 'AVL trees, Dijkstra shortest path, dynamic programming',
+    createdAt: iso(subDays(today, 20)),
+  },
+  {
+    id: 'exam-3',
+    subjectId: 'sub-dbms',
+    subjectName: 'Database Systems',
+    title: 'Query Optimization & B+ Trees',
+    examDate: iso(addDays(today, 15)),
+    syllabusTopics: 'Relational algebra, indexing, ACID transactions, 3NF/BCNF',
+    createdAt: iso(subDays(today, 10)),
+  },
+  {
+    id: 'exam-4',
+    subjectId: 'sub-os',
+    subjectName: 'Operating Systems',
+    title: 'Memory Management & Paging Lab',
+    examDate: iso(addDays(today, 24)),
+    syllabusTopics: 'Virtual memory, page replacement, deadlocks',
+    createdAt: iso(subDays(today, 7)),
+  },
+  {
+    id: 'exam-5',
+    subjectId: 'sub-eng',
+    subjectName: 'Technical Writing',
+    title: 'Research Abstract Assessment',
+    examDate: iso(subDays(today, 5)),
+    syllabusTopics: 'Technical citations and executive summaries',
+    createdAt: iso(subDays(today, 30)),
+  },
+];
+
+export const INITIAL_SESSIONS: StudySession[] = [
+  {
+    id: 'ses-1',
+    subjectId: 'sub-math',
+    subjectName: 'Mathematics',
+    title: 'Eigenvalue Decomposition Practice',
+    date: iso(monday),
+    startTime: '08:30',
+    endTime: '10:30',
+    durationMinutes: 120,
+    status: 'Done',
+    notes: 'Completed 18 problem sets from Chapter 5.',
+  },
+  {
+    id: 'ses-2',
+    subjectId: 'sub-dsa',
+    subjectName: 'Data Structures',
+    title: 'Shortest Path Algorithms',
+    date: iso(addDays(monday, 1)),
+    startTime: '17:00',
+    endTime: '19:30',
+    durationMinutes: 150,
+    status: 'Done',
+    notes: 'Implemented Bellman-Ford and Dijkstra.',
+  },
+  {
+    id: 'ses-3',
+    subjectId: 'sub-dbms',
+    subjectName: 'Database Systems',
+    title: 'BCNF Normalization Review',
+    date: iso(addDays(monday, 3)),
+    startTime: '14:00',
+    endTime: '16:00',
+    durationMinutes: 120,
+    status: 'Pending',
+  },
+  {
+    id: 'ses-4',
+    subjectId: 'sub-os',
+    subjectName: 'Operating Systems',
+    title: 'CPU Scheduling & Semaphores',
+    date: iso(addDays(monday, 4)),
+    startTime: '09:00',
+    endTime: '10:30',
+    durationMinutes: 90,
+    status: 'Missed',
+    notes: 'Rescheduled due to lab conflict.',
+  },
+  {
+    id: 'ses-4b',
+    subjectId: 'sub-math',
+    subjectName: 'Mathematics',
+    title: 'Vector Spaces Problem Sheet',
+    date: iso(addDays(monday, 4)),
+    startTime: '16:00',
+    endTime: '18:00',
+    durationMinutes: 120,
+    status: 'Pending',
+  },
+  {
+    id: 'ses-5',
+    subjectId: 'sub-math',
+    subjectName: 'Mathematics',
+    title: 'Matrix Transformations Mock Test',
+    date: todayIso,
+    startTime: '09:00',
+    endTime: '10:30',
+    durationMinutes: 90,
+    status: 'Done',
+  },
+  {
+    id: 'ses-6',
+    subjectId: 'sub-dsa',
+    subjectName: 'Data Structures',
+    title: 'Dynamic Programming Patterns',
+    date: todayIso,
+    startTime: '15:00',
+    endTime: '17:00',
+    durationMinutes: 120,
+    status: 'In Progress',
+  },
+  {
+    id: 'ses-7',
+    subjectId: 'sub-dbms',
+    subjectName: 'Database Systems',
+    title: 'SQL Indexing & Query Plans',
+    date: todayIso,
+    startTime: '19:00',
+    endTime: '20:30',
+    durationMinutes: 90,
+    status: 'Pending',
+  },
+  {
+    id: 'ses-8',
+    subjectId: 'sub-os',
+    subjectName: 'Operating Systems',
+    title: 'Virtual Memory & TLB Walkthrough',
+    date: iso(addDays(monday, 5)),
+    startTime: '10:00',
+    endTime: '12:00',
+    durationMinutes: 120,
+    status: 'Pending',
+  },
+  {
+    id: 'ses-9',
+    subjectId: 'sub-eng',
+    subjectName: 'Technical Writing',
+    title: 'Drafting System Architecture Spec',
+    date: iso(addDays(monday, 6)),
+    startTime: '11:00',
+    endTime: '12:30',
+    durationMinutes: 90,
+    status: 'Pending',
+  },
+  {
+    id: 'ses-10',
+    subjectId: 'sub-math',
+    subjectName: 'Mathematics',
+    title: 'Orthogonal Projections Revision',
+    date: iso(subDays(today, 9)),
+    startTime: '09:00',
+    endTime: '11:00',
+    durationMinutes: 120,
+    status: 'Done',
+  },
+  {
+    id: 'ses-11',
+    subjectId: 'sub-dsa',
+    subjectName: 'Data Structures',
+    title: 'Balanced Binary Search Trees',
+    date: iso(subDays(today, 12)),
+    startTime: '16:00',
+    endTime: '17:30',
+    durationMinutes: 90,
+    status: 'Done',
+  },
+  {
+    id: 'ses-12',
+    subjectId: 'sub-dbms',
+    subjectName: 'Database Systems',
+    title: 'Concurrency Control & Locking',
+    date: iso(subDays(today, 16)),
+    startTime: '18:00',
+    endTime: '19:30',
+    durationMinutes: 90,
+    status: 'Missed',
+  },
+];
+
+export const INITIAL_AVAILABILITY: WeeklyAvailability = {
+  Monday: [
+    { id: 'av-mon-1', day: 'Monday', startTime: '08:00', endTime: '11:00', isAvailable: true },
+    { id: 'av-mon-2', day: 'Monday', startTime: '18:00', endTime: '20:30', isAvailable: true },
+  ],
+  Tuesday: [
+    { id: 'av-tue-1', day: 'Tuesday', startTime: '17:00', endTime: '20:00', isAvailable: true },
+  ],
+  Wednesday: [
+    { id: 'av-wed-1', day: 'Wednesday', startTime: '09:00', endTime: '11:30', isAvailable: true },
+    { id: 'av-wed-2', day: 'Wednesday', startTime: '16:00', endTime: '18:00', isAvailable: true },
+  ],
+  Thursday: [
+    { id: 'av-thu-1', day: 'Thursday', startTime: '18:00', endTime: '21:00', isAvailable: true },
+  ],
+  Friday: [
+    { id: 'av-fri-1', day: 'Friday', startTime: '08:30', endTime: '11:30', isAvailable: true },
+  ],
+  Saturday: [
+    { id: 'av-sat-1', day: 'Saturday', startTime: '10:00', endTime: '14:00', isAvailable: true },
+  ],
+  Sunday: [
+    { id: 'av-sun-1', day: 'Sunday', startTime: '15:00', endTime: '18:00', isAvailable: false },
+  ],
+};
+
+export const INITIAL_NOTIFICATIONS: AppNotification[] = [
+  {
+    id: 'notif-1',
+    type: 'exam',
+    title: 'Upcoming exam in 3 days',
+    message: 'Mathematics — Linear Algebra & Eigenvalues Quiz is scheduled in 3 days.',
+    timestamp: '15m ago',
+    read: false,
+    actionRoute: '/exams',
+  },
+  {
+    id: 'notif-2',
+    type: 'reminder',
+    title: 'Study session reminder',
+    message: 'Database Systems — SQL Indexing & Query Plans starts at 7:00 PM today.',
+    timestamp: '1h ago',
+    read: false,
+    actionRoute: '/weekly-plan',
+  },
+  {
+    id: 'notif-3',
+    type: 'completed',
+    title: 'Completed session logged',
+    message: 'Great consistency! Mathematics Matrix Transformations Mock Test marked Done.',
+    timestamp: '3h ago',
+    read: false,
+    actionRoute: '/session-history',
+  },
+  {
+    id: 'notif-4',
+    type: 'plan',
+    title: 'New weekly plan ready',
+    message: 'Your weekly study schedule is ready to review.',
+    timestamp: 'Yesterday',
+    read: true,
+    actionRoute: '/ai-planner',
+  },
+];
+
+export const DEMO_TESTIMONIALS = [
+  {
+    id: 'test-1',
+    name: 'Ananya Verma',
+    role: 'B.Tech Electronics · 3rd Year',
+    avatar: ASSETS.avatar1,
+    quote:
+      'Before StudyFlow, I crammed before midterms and missed tutorial sheets. Mapping difficult subjects against my evening availability helped me complete 92% of my weekly revision blocks.',
+    metric: '92% session completion over 6 weeks',
+  },
+  {
+    id: 'test-2',
+    name: 'Rohan Kulkarni',
+    role: 'Computer Science Undergraduate',
+    avatar: ASSETS.avatar2,
+    quote:
+      'Seeing upcoming exam countdowns right next to my weekly calendar stopped me from neglecting Data Structures labs during assignment-heavy weeks.',
+    metric: '+6.5 hrs focused study per week',
+  },
+  {
+    id: 'test-3',
+    name: 'Meera Nair',
+    role: 'M.Sc. Applied Mathematics',
+    avatar: ASSETS.avatar3,
+    quote:
+      'The clean daily schedule view removes decision fatigue every morning. I open the dashboard, check my two priority blocks, and start studying immediately.',
+    metric: '14-day continuous study streak',
+  },
+];
